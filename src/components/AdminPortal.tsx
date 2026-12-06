@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { formatBytes, OFFICIAL_GCASH_NUMBER } from '../utils/everyday';
+import { resolveAvatarUrl } from '../lib/assets';
 import { AmbientGlassCanvas, GlassReveal, GlassViewTransition, ScrollProgressBar } from './GlassMotion';
 import type {
   AdminSection,
@@ -251,7 +252,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="hidden sm:flex items-center gap-2 eos-glass-subtle rounded-xl px-3 py-1.5">
               <img
-                src={currentUser.avatar_url || '/src/assets/images/avatar_admin_owner_1796527141208.jpg'}
+                src={resolveAvatarUrl(currentUser.avatar_url, 'super_admin')}
                 alt="Platform Owner avatar"
                 referrerPolicy="no-referrer"
                 className="h-6 w-6 rounded-full object-cover border border-[#E4B464]/40"

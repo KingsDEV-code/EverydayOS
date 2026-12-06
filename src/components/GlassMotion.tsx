@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { obsidianBackdrop } from '../lib/assets';
 
 export const ScrollProgressBar: React.FC<{ className?: string }> = ({ className = '' }) => {
   const { scrollYProgress } = useScroll();
@@ -94,7 +95,7 @@ export const AmbientGlassCanvas: React.FC<{ parallax?: boolean }> = ({ parallax 
         className="absolute inset-0 will-change-transform"
       >
         <img
-          src="/src/assets/images/everydayos_obsidian_backdrop_1796530602869.jpg"
+          src={obsidianBackdrop}
           alt=""
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover opacity-52"

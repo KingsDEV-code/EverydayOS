@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { apiFetch, setInMemoryToken } from './lib/api';
+import { resolveAvatarUrl } from './lib/assets';
 import { AmbientGlassCanvas, GlassViewTransition, ScrollProgressBar } from './components/GlassMotion';
 import { IntroSplash } from './components/IntroSplash';
 import { AuthPortal } from './components/AuthPortal';
@@ -166,11 +167,13 @@ export default function App() {
           setUser(session.user);
           if (session.preferences) setPreferences(session.preferences);
           if (session.announcements) setAnnouncements(session.announcements);
-          if (session.user.role === 'super_admin' && window.location.pathname === '/admin') {
+          if (session.user.role === 'super_admin' && window.location.pathname.endsWith('/admin')) {
             setAdminPortalOpen(true);
           }
           await loadWorkspace();
         }
+      } catch (err) {
+        console.warn('EverydayOS boot recovery:', err);
       } finally {
         setBooting(false);
       }
@@ -185,7 +188,7 @@ export default function App() {
   ) => {
     setUser(authedUser);
     if (prefs) setPreferences(prefs);
-    if (authedUser.role === 'super_admin' && (viaAdminLogin || window.location.pathname === '/admin')) {
+    if (authedUser.role === 'super_admin' && (viaAdminLogin || window.location.pathname.endsWith('/admin'))) {
       setAdminPortalOpen(true);
     }
     await loadWorkspace();
@@ -375,7 +378,7 @@ export default function App() {
 
               <div className="hidden md:flex items-center gap-2 eos-glass-subtle rounded-xl px-2.5 py-1">
                 <img
-                  src={user.avatar_url || '/src/assets/images/avatar_user_primary_1796527140945.jpg'}
+                  src={resolveAvatarUrl(user.avatar_url, user.role)}
                   alt={`${user.full_name} avatar`}
                   referrerPolicy="no-referrer"
                   className="h-6 w-6 rounded-full object-cover border border-white/15"

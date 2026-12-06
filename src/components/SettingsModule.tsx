@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Check, CheckCircle2, Copy, CreditCard, ShieldAlert, Smartphone, Trash2 } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { OFFICIAL_GCASH_NUMBER } from '../utils/everyday';
+import { resolveAvatarUrl } from '../lib/assets';
 import { GlassReveal } from './GlassMotion';
 import type {
   CurrencyCode,
@@ -216,7 +217,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
 
             <div className="flex items-center gap-4">
               <img
-                src={avatarUrl || '/src/assets/images/avatar_user_primary_1796527140945.jpg'}
+                src={resolveAvatarUrl(avatarUrl, user.role)}
                 alt={`${user.full_name} avatar`}
                 referrerPolicy="no-referrer"
                 className="h-14 w-14 rounded-full object-cover border border-white/20"

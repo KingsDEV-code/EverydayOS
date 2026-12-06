@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import { obsidianBackdrop } from '../lib/assets';
 
 interface IntroSplashProps {
   onComplete: () => void;
@@ -31,7 +32,7 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ onComplete }) => {
     >
       {/* Subtle architectural backdrop shimmer */}
       <motion.img
-        src="/src/assets/images/everydayos_obsidian_backdrop_1796530602869.jpg"
+        src={obsidianBackdrop}
         alt=""
         aria-hidden="true"
         initial={shouldReduceMotion ? { opacity: 0.28 } : { opacity: 0, scale: 1.08 }}

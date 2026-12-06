@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Download, Eye, FileText, Lock, Search, Trash2, Upload, X } from 'lucide-react';
+import { fetchDocumentBlob } from '../lib/api';
 import { formatBytes, getDocumentExpirationStatus } from '../utils/everyday';
 import { GlassReveal } from './GlassMotion';
 import type { VaultDocument } from '../types/everyday';
@@ -85,21 +86,32 @@ export const DocumentsModule: React.FC<DocumentsModuleProps> = ({
 
   const handlePreview = async (doc: VaultDocument) => {
     try {
-      const res = await fetch(`/api/documents/${doc.id}/download?inline=1`, {
-        credentials: 'include',
-        headers: { 'X-Requested-With': 'EverydayOS' },
-      });
-      if (!res.ok) throw new Error('Could not load private preview.');
+      const blob = await fetchDocumentBlob(doc.id, true);
       if (doc.mime_type.startsWith('text/') || doc.mime_type === 'application/json') {
-        const textContent = await res.text();
+        const textContent = await blob.text();
         setPreviewDoc({ doc, textContent });
       } else {
-        const blob = await res.blob();
         const blobUrl = URL.createObjectURL(blob);
         setPreviewDoc({ doc, blobUrl });
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Preview unavailable.');
+    }
+  };
+
+  const handleDownload = async (doc: VaultDocument) => {
+    try {
+      const blob = await fetchDocumentBlob(doc.id, false);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = doc.file_name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Download unavailable.');
     }
   };
 
@@ -308,13 +320,14 @@ export const DocumentsModule: React.FC<DocumentsModuleProps> = ({
                       <Eye className="h-3.5 w-3.5" />
                       Preview
                     </button>
-                    <a
-                      href={`/api/documents/${doc.id}/download`}
+                    <button
+                      type="button"
+                      onClick={() => void handleDownload(doc)}
                       className="eos-glass-subtle inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs text-[#38D399] hover:border-[#38D399] transition-colors whitespace-nowrap"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download
-                    </a>
+                    </button>
                     <button
                       type="button"
                       aria-label={`Delete document ${doc.title}`}

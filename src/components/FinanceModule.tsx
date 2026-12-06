@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { Download, Plus, Trash2, Wallet } from 'lucide-react';
+import { downloadFinanceCsv } from '../lib/api';
 import { formatCurrency, summarizeFinances } from '../utils/everyday';
 import { GlassReveal } from './GlassMotion';
 import type {
@@ -187,13 +188,14 @@ export const FinanceModule: React.FC<FinanceModuleProps> = ({
             <option value="SGD">SGD (S$)</option>
             <option value="JPY">JPY (¥)</option>
           </select>
-          <a
-            href="/api/finance/export.csv"
+          <button
+            type="button"
+            onClick={() => void downloadFinanceCsv()}
             className="eos-glass-subtle inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-[#F6F3EC] hover:border-[#38D399] whitespace-nowrap shrink-0 transition-colors"
           >
             <Download className="h-3.5 w-3.5 text-[#38D399]" />
             Export CSV
-          </a>
+          </button>
         </div>
       </div>
 
