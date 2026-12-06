@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --eos-bg-main: #070908;
+    --eos-bg-secondary: #0D1210;
+    --eos-bg-card: #121815;
+    --eos-accent-primary: #E4B464;
+    --eos-accent-secondary: #38D399;
+    --eos-text-main: #F6F3EC;
+    --eos-text-secondary: #9AA5A0;
+    --eos-border: rgba(228, 180, 100, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: var(--eos-bg-main);
+    color: var(--eos-text-main);
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Obsidian Smoked Glassmorphism Surface System */
+.eos-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 25, 22, 0.68) 0%,
+    rgba(9, 12, 10, 0.58) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(246, 243, 236, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 245, 224, 0.11),
+    0 20px 44px -22px rgba(2, 4, 3, 0.85);
+}
+
+.eos-glass-elevated {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 31, 27, 0.78) 0%,
+    rgba(10, 14, 12, 0.70) 100%
+  );
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(228, 180, 100, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 245, 224, 0.15),
+    0 28px 68px -24px rgba(2, 4, 3, 0.92);
+}
+
+.eos-glass-subtle {
+  background: rgba(8, 11, 10, 0.62);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(246, 243, 236, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 245, 224, 0.05);
+}
+
+.eos-glass-interactive {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eos-glass-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(228, 180, 100, 0.44);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 245, 224, 0.18),
+    0 24px 52px -20px rgba(4, 6, 5, 0.88);
+}
+
+.eos-input {
+  background: rgba(7, 9, 8, 0.68);
+  border: 1px solid rgba(246, 243, 236, 0.14);
+  color: #F6F3EC;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.eos-input:focus {
+  outline: none;
+  border-color: rgba(228, 180, 100, 0.75);
+  box-shadow: 0 0 0 3px rgba(228, 180, 100, 0.16);
+  background: rgba(11, 15, 13, 0.84);
+}
+
+.eos-btn-primary {
+  background: linear-gradient(135deg, #E4B464 0%, #C8903B 100%);
+  color: #090C0A;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 250, 235, 0.42),
+    0 12px 26px -10px rgba(228, 180, 100, 0.52);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.eos-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 250, 235, 0.52),
+    0 16px 32px -10px rgba(228, 180, 100, 0.66);
+}
+
+.eos-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.eos-btn-teal {
+  background: linear-gradient(135deg, #38D399 0%, #22A877 100%);
+  color: #06100B;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
+    0 10px 24px -10px rgba(56, 211, 153, 0.48);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms ease;
+}
+
+.eos-btn-teal:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+@keyframes eosFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+.eos-ambient-orb {
+  animation: eosFloatSlow 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .eos-ambient-orb,
+  .eos-glass-interactive,
+  .eos-btn-primary,
+  .eos-btn-teal {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for Obsidian Smoked Glass workspace */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070908;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(228, 180, 100, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(228, 180, 100, 0.45);
+}

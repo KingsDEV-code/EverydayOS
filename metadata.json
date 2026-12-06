@@ -1,0 +1,6 @@
+{
+  "name": "EverydayOS",
+  "description": "Your Entire Life. One Intelligent Platform. An all-in-one personal life management ecosystem with tasks, calendar, finance, secure document vault, AI assistant, and super administrator governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
